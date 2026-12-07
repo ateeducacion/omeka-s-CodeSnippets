@@ -5,6 +5,8 @@ declare(strict_types=1);
 namespace CodeSnippetsTest\Config;
 
 use CodeSnippets\Controller\Admin\SnippetController;
+use CodeSnippetsTest\Support\CliHarness;
+use OSC\Extension\Command;
 use PHPUnit\Framework\TestCase;
 
 class ModuleConfigTest extends TestCase
@@ -85,5 +87,29 @@ class ModuleConfigTest extends TestCase
         $this->assertTrue(strpos($ini, 'configurable = true') !== false);
         $this->assertTrue(strpos($ini, 'omeka_version_constraint = "^4.1.0"') !== false);
         $this->assertTrue(strpos($ini, 'author       = "Área de Tecnología Educativa"') !== false);
+    }
+
+    public function testCliCommandsAreDeclared(): void
+    {
+        $cli = $this->config['omeka_s_cli'];
+        $this->assertSame('^0.1', $cli['api']);
+        $this->assertCount(7, $cli['commands']);
+
+        $names = [];
+        foreach ($cli['commands'] as $class) {
+            $this->assertTrue(is_subclass_of($class, Command::class), $class);
+            $harness = new CliHarness();
+            (new $class())->configure($harness);
+            $names[] = $harness->definition['name'];
+        }
+        $this->assertSame([
+            'code-snippet:list',
+            'code-snippet:show',
+            'code-snippet:import',
+            'code-snippet:export',
+            'code-snippet:activate',
+            'code-snippet:deactivate',
+            'code-snippet:delete',
+        ], $names);
     }
 }

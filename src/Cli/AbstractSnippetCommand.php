@@ -11,6 +11,7 @@ use OSC\Extension\Command;
 use OSC\Extension\Context;
 use OSC\Extension\Definition;
 use OSC\Extension\Input;
+use OSC\Extension\OutputFormat;
 
 /**
  * Shared helpers of the code-snippet:* commands of omeka-s-cli.
@@ -58,6 +59,31 @@ abstract class AbstractSnippetCommand implements Command
             throw $notFound;
         }
         $context->reporter()->warning(rtrim($notFound->getMessage(), '.') . '. Nothing to do.');
+        return 0;
+    }
+
+    /**
+     * Activate or deactivate the snippet given as <id>; with -j print the updated snippet.
+     */
+    protected function changeState(Input $input, Context $context, bool $active): int
+    {
+        $id = self::parseId($input->value('id'));
+        try {
+            $snippets = $this->snippets($context);
+            $snippet = $active ? $snippets->activate($id) : $snippets->deactivate($id);
+        } catch (SnippetNotFoundException $e) {
+            return $this->missing($e, $input, $context);
+        }
+
+        if ($context->output()->format(OutputFormat::Table) === OutputFormat::Json) {
+            $context->output()->formatted($snippet);
+        }
+        $context->reporter()->success(sprintf(
+            "Snippet #%d ('%s') %s.",
+            $snippet['id'],
+            $snippet['name'],
+            $active ? 'activated' : 'deactivated'
+        ));
         return 0;
     }
 }
