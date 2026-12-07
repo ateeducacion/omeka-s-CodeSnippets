@@ -13,6 +13,11 @@ use CodeSnippetsTest\Support\CliHarness;
 use OSC\Extension\OutputFormat;
 use PHPUnit\Framework\TestCase;
 
+/**
+ * The OSC\Extension interfaces use an enum (PHP 8.1); omeka-s-cli itself requires PHP 8.1.
+ *
+ * @requires PHP 8.1
+ */
 class StateCommandTest extends TestCase
 {
     /** @var CliHarness */

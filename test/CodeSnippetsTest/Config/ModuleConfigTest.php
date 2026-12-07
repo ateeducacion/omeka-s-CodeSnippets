@@ -89,6 +89,9 @@ class ModuleConfigTest extends TestCase
         $this->assertTrue(strpos($ini, 'author       = "Área de Tecnología Educativa"') !== false);
     }
 
+    /**
+     * @requires PHP 8.1
+     */
     public function testCliCommandsAreDeclared(): void
     {
         $cli = $this->config['omeka_s_cli'];
