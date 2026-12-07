@@ -97,7 +97,10 @@ class ListShowCommandTest extends TestCase
     {
         $this->cli->run(new ListCommand());
         $this->assertSame('code-snippet:list', $this->cli->definition['name']);
-        $this->assertSame([OutputFormat::Table, OutputFormat::Json, OutputFormat::Csv], $this->cli->definition['formats']);
+        $this->assertSame(
+            [OutputFormat::Table, OutputFormat::Json, OutputFormat::Csv],
+            $this->cli->definition['formats']
+        );
 
         $this->cli->run(new ShowCommand(), ['id' => '1', 'ignoreNotFound' => true]);
         $this->assertSame('code-snippet:show', $this->cli->definition['name']);
