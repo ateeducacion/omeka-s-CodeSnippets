@@ -46,5 +46,13 @@ spl_autoload_register(static function (string $class): void {
     ];
     if (isset($map[$class]) && is_file($map[$class])) {
         require $map[$class];
+        return;
+    }
+    // Interfaces of omeka-s-contrib/omeka-s-cli-extension (see stubs/OSC/Extension/NOTICE.md).
+    if (strncmp($class, 'OSC\\Extension\\', 14) === 0) {
+        $file = __DIR__ . '/stubs/OSC/Extension/' . substr($class, 14) . '.php';
+        if (is_file($file)) {
+            require $file;
+        }
     }
 });
