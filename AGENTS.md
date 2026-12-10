@@ -1,7 +1,7 @@
 # CodeSnippets
 
 This is an Omeka S module, extending core through native hooks and configuration.
-Supported PHP: `^8.2` (`composer.json`). Omeka S: `^4.1.0` (`config/module.ini`).
+Supported PHP: `^8.3` (`composer.json`). Omeka S: `^4.1.0` (`config/module.ini`).
 Read the touched implementation and its callers before applying generic framework advice.
 
 ## Working rules

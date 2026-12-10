@@ -39,4 +39,4 @@ Not installed: `omeka-s-theme-development`, `omeka-s-rest-api` (the module imple
 resource, but the skill targets HTTP clients and explicitly excludes PHP inside a module),
 `omeka-s-linked-data`, `omeka-s-cli` and `omeka-s-cli-extension`.
 
-Project rules take precedence; the module targets Omeka S `^4.1.0` and PHP `^8.2`.
+Project rules take precedence; the module targets Omeka S `^4.1.0` and PHP `^8.3`.
