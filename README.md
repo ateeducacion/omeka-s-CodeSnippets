@@ -43,6 +43,10 @@ Requirements:
 - Omeka S 4.1 or later (`omeka_version_constraint = ^4.1.0`)
 - PHP 8.2 or later
 
+> Omeka S checks `omeka_version_constraint` when it discovers a module, but it does
+> not check the module's PHP requirement when installing from a ZIP. Upgrade PHP
+> before installing or activating this module.
+
 Install like any Omeka S module:
 
 1. Copy the `CodeSnippets` directory into `modules/CodeSnippets`, or upload `CodeSnippets-X.Y.Z.zip` from the admin modules page.
