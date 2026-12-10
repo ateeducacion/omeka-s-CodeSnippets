@@ -400,9 +400,37 @@ Recovery:
 
 Stored snippets are **not** executed when `PHP_SAPI === 'cli'`. That includes `omeka-s-cli` and background jobs that bootstrap Omeka under CLI. There is no CLI command to execute all snippets.
 
+### omeka-s-cli commands
+
+With an [omeka-s-cli](https://github.com/GhentCDH/Omeka-S-Cli) release that supports extension commands,
+an active CodeSnippets module adds these commands. The module declares them under `omeka_s_cli` in
+`config/module.config.php`; only omeka-s-cli loads them.
+
+| Command | What it does |
+|---|---|
+| `code-snippet:list` | List the snippets (`--json`, `--csv`) |
+| `code-snippet:show <id>` | Show one snippet, including its code (`--json`) |
+| `code-snippet:import <file>` | Import an export file, or `-` for standard input; nothing is created if one snippet fails |
+| `code-snippet:export [id] [-o file]` | Export all snippets, or one, in the portable format below |
+| `code-snippet:activate <id>` | Activate a snippet after checking its PHP syntax |
+| `code-snippet:deactivate <id>` | Deactivate a snippet |
+| `code-snippet:delete <id>` | Delete a snippet, without confirmation |
+
+Snippets are identified by their numeric ID, since names are not unique. `show`, `export`, `activate`,
+`deactivate` and `delete` accept `--ignore-not-found` to exit with 0 when the snippet does not exist.
+Data goes to standard output and messages to standard error:
+
+```bash
+omeka-s-cli code-snippet:export > snippets.json
+omeka-s-cli code-snippet:import snippets.json --base-path /var/www/other-omeka
+omeka-s-cli code-snippet:list --json | jq '.[] | select(.active) | .id'
+```
+
+`--skip-extensions` (or `OMEKA_S_CLI_SKIP_EXTENSIONS=1`) makes omeka-s-cli ignore these commands.
+
 ## Import and export
 
-CodeSnippets provides a reusable domain service, `CodeSnippets\Service\SnippetImportExport`, for exporting and importing portable snippet configurations. This service is designed for automation, future CLI integrations, and external tooling without duplicating business rules or coupling to specific interfaces.
+CodeSnippets provides a reusable domain service, `CodeSnippets\Service\SnippetImportExport`, for exporting and importing portable snippet configurations. This service is designed for automation, the [omeka-s-cli commands](#omeka-s-cli-commands), and external tooling without duplicating business rules or coupling to specific interfaces.
 
 ### Portable format
 

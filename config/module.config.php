@@ -134,6 +134,19 @@ return [
             ],
         ],
     ],
+    // Commands for omeka-s-cli (https://github.com/GhentCDH/Omeka-S-Cli), loaded only by omeka-s-cli.
+    'omeka_s_cli' => [
+        'api' => '^0.2',
+        'commands' => [
+            Cli\ListCommand::class,
+            Cli\ShowCommand::class,
+            Cli\ImportCommand::class,
+            Cli\ExportCommand::class,
+            Cli\ActivateCommand::class,
+            Cli\DeactivateCommand::class,
+            Cli\DeleteCommand::class,
+        ],
+    ],
     'translator' => [
         'translation_file_patterns' => [
             [
