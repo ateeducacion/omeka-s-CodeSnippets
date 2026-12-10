@@ -41,7 +41,7 @@ For deployments with stricter database-integrity requirements, [optional HMAC si
 Requirements:
 
 - Omeka S 4.1 or later (`omeka_version_constraint = ^4.1.0`)
-- PHP 8.0 or later
+- PHP 8.2 or later
 
 Install like any Omeka S module:
 
