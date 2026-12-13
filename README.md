@@ -61,7 +61,7 @@ Docker development (from this repository):
 make upd
 ```
 
-Open `http://localhost:8080`. Default admin: `admin@example.com` / `password`. The stack applies `blueprint.json` (the same file as the Omeka S Playground) on every start, which enables the module.
+Open `http://localhost:8080`. Default admin: `admin@example.com` / `password` (from the blueprint's `install.admin`). `blueprint.json` is the same file as the Omeka S Playground: on the first start it installs Omeka S from its `install` block (title, locale, timezone, administrator), and on every start it applies the rest (users, this module, the demo site), which enables the module. The data stays in MariaDB; to start again from scratch, run `make clean`.
 
 ## Usage
 
